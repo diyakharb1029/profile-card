@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diya Kharb — Software &amp; AI Engineer</title>
+<meta name="description" content="Diya Kharb, a Software &amp; AI Engineer based in India. Explore projects in full-stack development, AI agents and applied security.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Diya Kharb — Software &amp; AI Engineer">
+<meta property="og:description" content="Diya Kharb, a Software &amp; AI Engineer based in India. Explore projects in full-stack development, AI agents and applied security.">
+<meta property="og:image" content="profile.jpg">
+<meta property="og:image:alt" content="Portrait of Diya Kharb">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diya Kharb — Software &amp; AI Engineer">
+<meta name="twitter:description" content="Diya Kharb, a Software &amp; AI Engineer based in India. Explore projects in full-stack development, AI agents and applied security.">
+<meta name="twitter:image" content="profile.jpg">
+<meta name="twitter:image:alt" content="Portrait of Diya Kharb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0b0a" id="chrome-dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe7" id="chrome-light">
+<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b0a'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-style='italic' fill='%23d9a35b'%3EDK%3C/text%3E%3C/svg%3E">
+<script>
+(() => {
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const favicon = document.getElementById('favicon');
+  const darkIcon = favicon.getAttribute('href');
+  const lightIcon = darkIcon.replace('0c0b0a', 'f3efe7').replace('d9a35b', '81551f');
+  let toggle;
+  let choice;
+  try { choice = localStorage.getItem('diya-theme'); } catch {}
+  if (!['dark', 'light'].includes(choice)) choice = null;
+
+  function applyTheme() {
+    const theme = choice || (system.matches ? 'dark' : 'light');
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = theme;
+    for (const mode of ['dark', 'light']) {
+      document.getElementById('chrome-' + mode).media = mode === theme ? 'all' : 'not all';
+    }
+    favicon.href = dark ? darkIcon : lightIcon;
+    syncToggle(dark);
+  }
+  function syncToggle(dark) {
+    if (!toggle) return;
+    toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    toggle.setAttribute('aria-pressed', String(dark));
+  }
+  applyTheme();
+  const followDevice = () => { if (!choice) applyTheme(); };
+  if (system.addEventListener) system.addEventListener('change', followDevice);
+  else system.addListener(followDevice);
+  document.addEventListener('DOMContentLoaded', () => {
+    toggle = document.getElementById('theme-toggle');
+    syncToggle(document.documentElement.dataset.theme === 'dark');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const switchTheme = () => {
+        choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        try { localStorage.setItem('diya-theme', choice); } catch {}
+      };
+      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        switchTheme();
+        return;
+      }
+      const box = toggle.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
+      root.style.setProperty('--origin', x + 'px ' + y + 'px');
+      root.style.setProperty('--radius-end', Math.ceil(radius) + 'px');
+      document.startViewTransition(switchTheme);
+    });
+  });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.onload=null;this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"></noscript>
+<style>
+/* Local metrics matched to the name, body copy and labels at 100px. */
+@font-face {
+  font-family:"Display Fallback"; src:local("Times New Roman"); font-style:normal; font-weight:400;
+  size-adjust:79.276%; ascent-override:124.880%; descent-override:39.104%; line-gap-override:0%;
+}
+@font-face {
+  font-family:"Display Fallback"; src:local("Times New Roman Italic"); font-style:italic; font-weight:400;
+  size-adjust:87.945%; ascent-override:112.570%; descent-override:35.249%; line-gap-override:0%;
+}
+@font-face {
+  font-family:"Body Fallback"; src:local("Arial"); font-style:normal; font-weight:400;
+  size-adjust:96.836%; ascent-override:100.169%; descent-override:24.784%; line-gap-override:0%;
+}
+@font-face {
+  font-family:"Body Fallback"; src:local("Arial"); font-style:normal; font-weight:500 600;
+  size-adjust:95.5%; ascent-override:101.571%; descent-override:25.131%; line-gap-override:0%;
+}
+@font-face {
+  font-family:"Mono Fallback"; src:local("Courier New"); font-style:normal; font-weight:400 500;
+  size-adjust:99.982%; ascent-override:102.018%; descent-override:30.005%; line-gap-override:0%;
+}
+:root {
+  color-scheme:dark;
+  --paper:#0c0b0a; --ink:#ede8e0; --body:#c2bdb6; --muted:#aaa39a;
+  --rule:#ede8e033; --amber:#d9a35b; --accent:var(--amber);
+  --edge:16px; --radius:25px; --height:calc(100vh - 2 * var(--edge) - 2px);
+  --display:"Instrument Serif","Display Fallback","Times New Roman",serif;
+  --mono:"JetBrains Mono","Mono Fallback",monospace;
+  --glass:#fff7ec; --haze:#d9a35b30; --status:#f8f3ea;
+}
+:root[data-theme=light] {
+  color-scheme:light;
+  --paper:#f3efe7; --ink:#151412; --body:#453f38; --muted:#635b52;
+  --rule:#34271838; --accent:#81551f; --glass:#ede2d5; --haze:#b4753133;
+}
+@supports (height:100svh) { :root {--height:calc(100svh - 2 * var(--edge) - 2px)} }
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; padding:var(--edge); background:var(--paper); color:var(--ink);
+  font:400 1rem/1.5 "Inter Tight","Body Fallback",Arial,sans-serif; overflow-wrap:anywhere}
+h1,h2,p,ul,ol {margin:0; padding:0}
+a,button {color:inherit; font:inherit; cursor:pointer; text-decoration:none}
+button {background:none; padding:0; border:0}
+a:focus,button:focus {outline:2px solid var(--accent); outline-offset:5px}
+:focus:not(:focus-visible) {outline:none}
+a:focus-visible,button:focus-visible {outline:2px solid var(--accent); outline-offset:5px; box-shadow:0 0 0 8px var(--paper)}
+@media (forced-colors:active) {a:focus,button:focus {outline-color:Highlight}}
+.sr-only {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; border:0}
+::selection {background:var(--amber); color:#151412}
+.frame {position:relative; display:grid; grid-template-columns:45% minmax(0,1fr);
+  border:1px solid var(--rule); border-radius:var(--radius); min-height:var(--height)}
+.portrait {position:sticky; top:var(--edge); align-self:start; height:var(--height);
+  min-height:27rem; overflow:hidden; isolation:isolate; border-radius:calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px);
+  background:linear-gradient(135deg,var(--haze),var(--paper))}
+.portrait picture,.portrait img,.grain,.portrait::after {position:absolute; inset:0; width:100%; height:100%}
+.portrait img {object-fit:cover; object-position:48% 38%; filter:saturate(.9) sepia(.07) contrast(1.05) brightness(.93)}
+[data-theme=light] .portrait img {filter:saturate(.94) sepia(.05) contrast(1) brightness(1.02)}
+.grain {pointer-events:none; opacity:.16; mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.portrait::after {content:""; pointer-events:none;
+  background:linear-gradient(90deg,transparent 65%,var(--paper) 100%),
+    linear-gradient(0deg,var(--paper) 2%,transparent 35%),linear-gradient(145deg,#08060480,transparent 34%)}
+.initials:not([hidden]) ~ .monogram {display:none}
+.initials {position:absolute; inset:0; display:grid; place-items:center; font:italic 12vw var(--display); color:var(--accent)}
+.meta {font:500 .75rem/1.5 var(--mono); text-transform:uppercase; letter-spacing:.105em}
+.location,.availability,.role,.masthead,.actions,.social,.link,.pill,.theme,.projects-toggle {display:flex; align-items:center}
+.location {position:absolute; z-index:1; bottom:clamp(1.75rem,4.5vh,3.5rem); left:clamp(1.5rem,3.2vw,4rem); gap:.75rem}
+.location svg {width:1.125rem; height:1.125rem}
+.monogram {position:absolute; z-index:1; top:clamp(1.5rem,4vh,3rem); left:clamp(1.5rem,3.2vw,4rem);
+  color:var(--status); font:italic 2.55rem/1 var(--display); letter-spacing:-.08em; text-shadow:0 1px 12px #0006}
+.content {min-width:0; display:flex; flex-direction:column; justify-content:space-between;
+  padding:clamp(1.25rem,2.5vh,3rem) clamp(2rem,5vw,6rem) clamp(1.25rem,2.5vh,3rem) clamp(1.5rem,3.7vw,5rem);
+  gap:clamp(.85rem,1.8vh,3rem)}
+.masthead {justify-content:space-between; gap:.75rem}
+.availability {gap:.8rem; color:var(--body); flex-wrap:wrap; row-gap:.25rem}
+.status {display:inline-flex; align-items:center; gap:.8rem}
+.clock {font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--muted);
+  padding-left:1rem; border-left:1px solid var(--rule)}
+.dot {position:relative; width:8px; height:8px; flex:none; border-radius:50%; background:var(--amber)}
+.dot::before {content:""; position:absolute; inset:-4px; border:1px solid var(--amber); border-radius:50%; opacity:.45}
+.theme {width:46px; height:46px; flex:none; border-radius:50%; justify-content:center; border:1px solid var(--rule)}
+.theme svg {width:20px; height:20px}
+[data-theme=dark] .moon,[data-theme=light] .sun {display:none}
+.intro {position:relative; isolation:isolate; container-type:inline-size}
+.role {position:relative; color:var(--accent); gap:.75rem; margin-bottom:clamp(1rem,2.5vh,2rem)}
+.role::before {content:""; width:2rem; height:1px; background:currentColor}
+.title {position:relative; font:400 clamp(5.5rem,min(11vw,16vh),9rem)/.91 var(--display); letter-spacing:-.045em; width:100%}
+h1 {display:flex; flex-direction:column; font:inherit; letter-spacing:inherit; font-size:min(1em,29cqi)}
+.line {display:block; overflow:hidden; padding:.16em .1em .23em; margin:-.16em -.1em -.23em}
+.line > span,.line > em {display:block; width:max-content; max-width:100%}
+.line em {margin-left:.79em; max-width:calc(100% - .79em); font-weight:400; padding-right:.1em}
+.glass {position:absolute; z-index:-1; width:min(52.8%,18.4rem,34.4vh); aspect-ratio:1; left:min(2.45em,47%); top:46%;
+  transform:translateY(-50%); pointer-events:none}
+.glass::before,.glass canvas {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.glass::before {content:""; border-radius:50%; background:radial-gradient(ellipse at 53% 48%,var(--haze),transparent 68%)}
+.glass:not(.ready)::before {inset:12%; width:76%; height:76%; border-radius:54% 46% 64% 36% / 45% 60% 40% 55%;
+  background:radial-gradient(ellipse at 70% 18%,var(--glass),transparent 32%),radial-gradient(ellipse at 30% 80%,var(--amber),transparent 45%),var(--haze);
+  box-shadow:inset 0 0 36px var(--glass); opacity:.40; transform:rotate(-25deg)}
+.glass canvas {opacity:0;
+  -webkit-mask-image:radial-gradient(ellipse closest-side,black 82%,transparent 100%);
+  mask-image:radial-gradient(ellipse closest-side,black 82%,transparent 100%)}
+.title em {text-shadow:0 0 .045em var(--paper),0 1px .08em var(--paper)}
+/* A narrow halo keeps the existing text colours legible over moving highlights. */
+@supports (paint-order:stroke fill) {
+  .title em,.location {paint-order:stroke fill; -webkit-text-stroke:2px var(--paper)}
+  .monogram {paint-order:stroke fill; -webkit-text-stroke:2px #0c0b0a}
+  @media (max-width:800px) {
+    .availability {paint-order:stroke fill; -webkit-text-stroke:2px #0c0b0a}
+  }
+}
+/* Only the rendered glass accepts gestures. The two text runs stay above it. */
+.title {pointer-events:none}
+.line > span,.line > em {pointer-events:auto; user-select:text; -webkit-user-select:text}
+.glass.ready canvas {opacity:.84; pointer-events:auto; touch-action:pan-y; cursor:grab;
+  border-radius:50%; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+.glass.ready.dragging canvas {cursor:grabbing}
+.glass.ready:focus {outline:2px solid var(--accent); outline-offset:2px; border-radius:50%}
+.glass.ready:focus:not(:focus-visible) {outline:none}
+.glass-hint {position:absolute; right:2%; top:94%; color:var(--muted); background:var(--paper);
+  font:400 .66rem/1.4 var(--mono); letter-spacing:.07em; text-transform:uppercase;
+  white-space:nowrap; pointer-events:none; padding:0 .25rem; border-radius:.25rem}
+@media (prefers-reduced-motion:no-preference) {
+  .glass-hint {animation:reveal .6s .85s backwards}
+}
+@media (max-width:800px) {
+  .glass-hint {top:100%; right:0; font-size:min(.64rem,2.8vw)}
+}
+.glass.ready::before {display:none}
+.bio {color:var(--body); font-size:clamp(1.06rem,1.38vw,1.35rem); letter-spacing:-.012em; line-height:1.45; max-width:26em}
+.details {position:relative; display:flex; flex-direction:column; --space:clamp(1rem,2vh,2.4rem); gap:var(--space)}
+.proof {color:var(--muted); font-size:.72rem; letter-spacing:.045em; line-height:1.7;
+  margin-top:.7rem; display:grid; grid-template-columns:repeat(2,max-content); justify-content:start;
+  column-gap:1.65em; overflow:hidden; font-weight:400}
+.proof span {position:relative; max-width:100%}
+.proof span:nth-child(even)::before {content:"·"; position:absolute; left:-1.1em; color:var(--accent)}
+.summary {container-type:inline-size}
+@container (max-width:25rem) {
+  .proof {grid-template-columns:minmax(0,1fr)}
+  .proof span {padding-left:1.1em}
+  .proof span::before,.proof span:nth-child(even)::before {content:"·"; position:absolute; left:0; margin:0; color:var(--accent)}
+}
+.skills {list-style:none; border-top:1px solid var(--rule)}
+.skills li {display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:clamp(.75rem,1.8vw,1.6rem); border-bottom:1px solid var(--rule);
+  padding:clamp(.48rem,1.08vh,.95rem) 0; font-size:clamp(1rem,1.25vw,1.24rem); letter-spacing:-.01em}
+.skills .meta {color:var(--muted); font-weight:400}
+.skills .descriptor {font-size:.7rem; text-align:right}
+.pill-anchor {display:inline-flex; max-width:100%}
+.actions {gap:clamp(1.4rem,2.7vw,3rem); flex-wrap:wrap}
+.pill,.projects-toggle,.link {justify-content:center; min-height:44px; gap:.62rem; font-weight:500}
+.pill {border-radius:100px; background:var(--ink); color:var(--paper); padding:.85rem 1.6rem; gap:1.5rem}
+.arrow {width:1.05em; height:1.05em; flex:none}
+.projects-toggle[aria-expanded=true] .arrow {rotate:180deg}
+.panel {display:grid; grid-template-rows:0fr; margin-top:calc(-1 * var(--space))}
+.panel:not([aria-hidden=true]) {grid-template-rows:1fr; margin-top:0}
+.projects-list {min-width:0; min-height:0; overflow:hidden}
+.project-card {padding:1.25rem 0; border-top:1px solid var(--rule)}
+.project-heading {display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:1rem}
+.project-heading .meta {color:var(--muted); font-variant-numeric:tabular-nums}
+.project-card h2 {font:400 clamp(2rem,3vw,3rem)/1.15 var(--display); letter-spacing:-.025em}
+.project-card p {margin-top:.5rem; color:var(--body)}
+.project-tags {display:flex; flex-wrap:wrap; list-style:none; gap:.5rem 1.3rem; margin-top:.8rem;
+  color:var(--accent); font:400 .8rem/1.6 var(--mono)}
+.social {gap:clamp(1.25rem,2.5vw,2.5rem); flex-wrap:wrap; color:var(--body)}
+.link {font-size:.95rem; gap:.4rem}
+.link .arrow,.copy-icon {width:.94rem; height:.94rem; color:var(--muted)}
+/* Reserve the measured Inter Tight advances during the font swap. */
+.pill > span {min-inline-size:5.3125em}
+.projects-toggle > span {min-inline-size:5.946em}
+.social a:first-child > span:first-child {min-inline-size:3.114em}
+.social a:nth-child(2) > span:first-child {min-inline-size:3.677em}
+.copy-label {display:grid; min-inline-size:4.884em}
+.copy-label::before {content:attr(data-label); visibility:hidden; grid-area:1/1}
+.copy-label > b {font-weight:inherit; grid-area:1/1}
+.link span,.projects-toggle span {background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat}
+.copy-field {position:fixed; top:0; left:0; opacity:0; font-size:1rem}
+.copy-toast {position:fixed; z-index:3; top:1.5rem; left:50%; transform:translateX(-50%); pointer-events:none;
+  background:var(--ink); color:var(--paper); border-radius:100px; font-weight:500}
+.copy-toast:not(:empty) {padding:.7rem 1.4rem}
+@media (min-width:801px) and (max-height:780px) {
+  .content {gap:.75rem; padding-block:.82rem}
+  .details {--space:.82rem}
+  .skills li {padding-block:.4rem}
+  .title {font-size:clamp(5rem,min(10vw,15vh),8rem)}
+}
+@media (max-width:800px) {
+  :root {--edge:10px; --radius:20px}
+  .frame {display:block}
+  .portrait {position:relative; top:auto; height:55vh; height:55svh; min-height:18rem; max-height:40rem;
+    border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0}
+  .portrait img {object-position:50% 30%}
+  .portrait::after {background:linear-gradient(0deg,var(--paper) 1%,transparent 44%),linear-gradient(180deg,#080604a8,transparent 35%)}
+  .location {left:1.5rem; bottom:1.2rem}
+  .theme {position:absolute; z-index:2; right:min(1rem,5vw); top:min(1rem,5vw); background:var(--paper)}
+  .content {padding:0 min(7vw,clamp(1.45rem,6vw,3rem)) 1.4rem; gap:1.8rem}
+  .availability {max-width:calc(100% - 100px); position:absolute; z-index:1; top:min(2.05rem,8vw); left:min(1.5rem,6vw); gap:min(.8rem,3vw); color:var(--status); text-shadow:0 1px 4px #000}
+  .monogram {display:none}
+  .masthead {height:0}
+  .glass {left:46%; width:52%}
+  .role {margin-bottom:1.4rem}
+  .meta {font-size:.69rem; letter-spacing:.07em}
+  .availability {font-size:min(.69rem,3.3vw); gap:.25rem .8rem}
+  .clock {color:inherit; padding-left:.8rem; border-color:#ffffff66}
+  .proof {font-size:.69rem; letter-spacing:.035em}
+  .project-heading {gap:.65rem}
+  .skills li {gap:.7rem}
+  .skills .descriptor {font-size:.63rem}
+  .location {left:min(1.5rem,6vw); font-size:min(.69rem,4.5vw)}
+  .title {font-size:min(23vw,clamp(4.35rem,20vw,8.6rem))}
+  .details {--space:1.5rem}
+  .skills li {padding-block:.78rem}
+  .actions,.social {gap:.55rem 1.25rem}
+  .pill {gap:1rem; padding:.75rem 1.25rem}
+  .link {font-size:.91rem}
+}
+@media (max-width:440px) {
+  .clock {border:0; padding-left:calc(.8rem + 8px); flex-basis:100%}
+  .availability {top:1.2rem}
+}
+@media (max-width:385px) {
+  .actions,.social {justify-content:space-between; gap:.25rem .55rem}
+  .actions {font-size:.94rem}
+  .pill {padding-inline:1rem; gap:.6rem}
+  .link {font-size:.86rem; gap:.18rem}
+}
+@media (hover:hover) {
+  .link:hover span,.projects-toggle:hover span {background-size:100% 1px}
+  .theme:hover {border-color:var(--accent); color:var(--accent)}
+}
+@keyframes reveal {from {opacity:0} to {opacity:1}}
+@keyframes rise {from {transform:translateY(115%)} to {transform:translateY(0)}}
+@keyframes settle {from {transform:scale(1.06)} to {transform:scale(1)}}
+@keyframes pulse {0%,100% {transform:scale(.8);opacity:.5} 65% {transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:no-preference) {
+  .portrait img {animation:settle 1.15s cubic-bezier(.2,.65,.22,1)}
+  .masthead .meta,.role,.location,.bio,.proof,.social {animation:reveal .55s .12s backwards}
+  .line > * {animation:rise .79s .08s cubic-bezier(.17,.75,.2,1) backwards}
+  .line em {animation-delay:.21s}
+  .dot::before {animation:pulse 3.3s ease-in-out infinite}
+  .link span,.projects-toggle span {transition:background-size .32s ease}
+  .arrow,.theme,.glass canvas {transition:transform .3s,rotate .3s,opacity .45s,color .3s,border-color .3s}
+  .panel[data-interactive] {transition:grid-template-rows .35s,margin-top .35s}
+  .skill,.project-card h2 {transition:transform .28s ease}
+  .skills .meta {transition:color .25s}
+  .panel[aria-hidden=false] .project-card {animation:project-in .33s ease-out calc(65ms * var(--order)) backwards}
+  ::view-transition-old(root),::view-transition-new(root) {animation:none; mix-blend-mode:normal}
+  ::view-transition-new(root) {animation:theme-circle .55s cubic-bezier(.22,.65,.24,1) both}
+}
+@keyframes theme-circle {
+  from {clip-path:circle(0 at var(--origin))}
+  to {clip-path:circle(var(--radius-end) at var(--origin))}
+}
+@keyframes project-in {from {opacity:0; transform:translateY(10px)} to {opacity:1; transform:none}}
+@media (min-width:801px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .portrait img {transition:filter .8s ease}
+  .portrait:hover img {filter:saturate(1.08) sepia(0) contrast(1.05) brightness(.97)}
+  [data-theme=light] .portrait:hover img {filter:saturate(1.1) sepia(0) contrast(1.02) brightness(1.03)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .pill {transform:translate(var(--pull-x,0px),var(--pull-y,0px)); transition:transform .18s ease-out}
+}
+@media (hover:hover) {
+  .skills li:hover .meta:first-child {color:var(--accent)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .skills li:hover .skill,.project-card:hover h2 {transform:translateX(6px)}
+  .link:hover .arrow,.pill:hover .arrow {transform:translate(2px,-2px)}
+  .projects-toggle:hover .arrow {transform:translateY(2px)}
+}
+
+/* ---- Interaction layer ---- */
+.clock .colon {display:inline-block}
+.scramble {white-space:pre}
+.ch {display:inline-block; will-change:transform}
+.descriptor {position:relative; display:grid; justify-items:end}
+.d-short,.d-long {grid-area:1/1; white-space:nowrap}
+.d-long {position:absolute; right:0; top:0; color:var(--accent); opacity:0; translate:0 .45em; pointer-events:none}
+@media (max-width:1099px), (hover:none) {
+  .d-long {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+}
+@media (min-width:1100px) and (hover:hover) {
+  .skills li:hover .d-short {opacity:0; translate:0 -.45em}
+  .skills li:hover .d-long {opacity:1; translate:0 0}
+}
+.portrait img {translate:var(--px,0px) var(--py,0px)}
+.cursor {position:fixed; z-index:5; left:0; top:0; width:34px; height:34px; aspect-ratio:1; flex:none; box-sizing:border-box; margin:-17px 0 0 -17px;
+  border:1px solid var(--ink); border-radius:50%; pointer-events:none; opacity:0;
+  display:grid; place-items:center; mix-blend-mode:difference; color:#fff; border-color:#fff;
+  translate:var(--cx,-100px) var(--cy,-100px); scale:var(--cs,1)}
+.cursor-label {font:500 .58rem/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; opacity:0}
+.cursor.on {opacity:.55}
+.cursor.grab,.cursor.name {--cs:2.2; opacity:.9}
+.cursor.grab .cursor-label,.cursor.name .cursor-label {opacity:1}
+.line > span:first-child {position:relative}
+.name-hint {position:absolute; left:100%; top:22%; margin-left:.9rem; display:flex; align-items:center; gap:.45rem;
+  font:400 .66rem/1.4 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted);
+  white-space:nowrap; pointer-events:none; -webkit-text-stroke:0;
+  background:var(--paper); padding:.15rem .4rem .15rem 0; border-radius:.3rem}
+.name-hint::before {content:""; width:1.4rem; height:1px; background:currentColor; opacity:.6}
+.name-hint .pip {width:6px; height:6px; border-radius:50%; background:var(--accent)}
+@media (max-width:800px) { .name-hint {font-size:min(.62rem,2.7vw); margin-left:.6rem} .name-hint::before {width:.8rem} }
+@media (prefers-reduced-motion:no-preference) {
+  .name-hint {animation:reveal .6s 1s backwards}
+  .name-hint .pip {animation:pulse-pip 1.8s ease-in-out infinite}
+}
+@keyframes pulse-pip {0%,100% {transform:scale(.7); opacity:.5} 50% {transform:scale(1.15); opacity:1}}
+.name-hint.gone,.glass-hint.gone {opacity:0; transition:opacity .5s}
+.cursor.down {--cs:.8}
+@media not ((hover:hover) and (pointer:fine)) { .cursor {display:none} }
+@media (prefers-reduced-motion:reduce) { .cursor {display:none} }
+@media (prefers-reduced-motion:no-preference) {
+  .clock .colon {animation:blink 2s steps(1) infinite}
+  .d-short,.d-long {transition:opacity .28s ease, translate .32s cubic-bezier(.2,.7,.2,1)}
+  .portrait img {transition:filter .8s ease, translate .9s cubic-bezier(.2,.65,.22,1)}
+  .cursor {transition:opacity .25s, scale .3s cubic-bezier(.2,.7,.2,1)}
+  .cursor-label {transition:opacity .2s}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .theme {translate:var(--pull-x,0px) var(--pull-y,0px); transition:translate .18s ease-out, color .3s, border-color .3s}
+}
+@keyframes blink {0%,100% {opacity:1} 50% {opacity:.25}}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
+    "three/addons/environments/RoomEnvironment.js": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/environments/RoomEnvironment.js"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js": "sha384-eCdgjbMm+jekI8fyaeCZ4Pnyg5k4Jn45w2qs3lfnAd5ES5IO4hKOXNisVBTyUzDO",
+    "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/environments/RoomEnvironment.js": "sha384-9ItPPH2vgKbkvgrqTKq7ptGYe+WuAnqlZtlqleJW4/CJjnM5R7C+efD6iS7ADPJ9"
+  }
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</defs></svg>
+<main class="frame" aria-labelledby="name">
+  <div class="portrait">
+    <picture>
+      <source srcset="profile.webp" type="image/webp">
+      <img id="portrait" src="profile.jpg" alt="Portrait of Diya Kharb" width="800" height="800" fetchpriority="high">
+    </picture>
+    <span id="initials" class="initials" hidden>DK</span>
+    <div class="grain" aria-hidden="true"></div>
+    <span class="monogram" aria-hidden="true">DK</span>
+    <p class="location meta">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+      Based in India
+    </p>
+  </div>
+  <div class="content">
+    <header class="masthead">
+      <p class="availability meta"><span class="status"><span class="dot" aria-hidden="true"></span>Available for work</span>
+        <time id="ist" class="clock" aria-live="off" hidden></time>
+      </p>
+      <button id="theme-toggle" data-magnetic class="theme" hidden type="button" aria-pressed="true" aria-label="Dark mode">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" aria-hidden="true">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+          <path class="moon" d="M21 13A9 9 0 1 1 11 3a9 9 0 0 0 10 10Z"/>
+        </svg>
+      </button>
+    </header>
+    <div class="intro">
+      <p class="role meta"><span class="sr-only">Software &amp; AI Engineer</span><span class="scramble" aria-hidden="true">Software &amp; AI Engineer</span></p>
+      <div class="title">
+        <div class="glass" aria-hidden="true"><canvas id="blob" aria-hidden="true"></canvas><span class="glass-hint" aria-hidden="true" hidden>Drag to spin</span></div>
+        <h1 id="name"><span class="line"><span>Diya</span></span> <span class="line"><em>Kharb</em></span></h1>
+      </div>
+    </div>
+    <div class="details">
+      <div class="summary">
+        <p class="bio">I build full-stack apps, AI agents and secure systems, from LLM workflows to encrypted storage.</p>
+        <p class="proof meta"><span>6+ full-stack apps shipped</span> <span>SWE tasks @ Mercor</span> <span>AI evaluation @ DataAnnotation</span> <span>B.Tech CSE, UPES '26</span></p>
+      </div>
+      <ol class="skills" aria-label="Technical skills" role="list">
+        <li><span class="meta" aria-hidden="true">01</span><span class="skill">Python &amp; FastAPI</span><span class="meta descriptor"><span class="d-short">Backend</span><span class="d-long">FastAPI · Express · Spring Boot</span></span></li>
+        <li><span class="meta" aria-hidden="true">02</span><span class="skill">LLM Apps &amp; AI Agents</span><span class="meta descriptor"><span class="d-short">AI</span><span class="d-long">RAG · AI agents · Speech</span></span></li>
+        <li><span class="meta" aria-hidden="true">03</span><span class="skill">Applied Security</span><span class="meta descriptor"><span class="d-short">Security</span><span class="d-long">AES-GCM · SHA-256 · ATT&amp;CK</span></span></li>
+      </ol>
+      <div class="actions">
+        <div class="pill-anchor"><a class="pill" id="contact" href="mailto:diyakharb1029@gmail.com"><span>Get in touch</span><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></div>
+        <button class="projects-toggle" id="projects-toggle" hidden type="button" aria-controls="projects" aria-expanded="false">
+          <span>View projects</span>
+          <svg class="arrow" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
+        </button>
+      </div>
+      <section class="panel" id="projects" aria-label="Projects">
+        <div class="projects-list" id="projects-list">
+          <article class="project-card">
+            <div class="project-heading"><span class="meta" aria-hidden="true">01</span><h2>EthOS</h2><span class="meta">AI</span></div>
+            <p>AI voice assistant with LLMs, persistent memory and tool use.</p>
+            <ul class="project-tags" role="list"><li>Python</li><li>LLMs</li><li>STT/TTS</li></ul>
+          </article>
+          <article class="project-card">
+            <div class="project-heading"><span class="meta" aria-hidden="true">02</span><h2>CryptoVault</h2><span class="meta">Security</span></div>
+            <p>Encrypted file storage with AES-GCM, RSA-OAEP and SHA-256 integrity checks.</p>
+            <ul class="project-tags" role="list"><li>Security</li><li>Node.js</li></ul>
+          </article>
+          <article class="project-card">
+            <div class="project-heading"><span class="meta" aria-hidden="true">03</span><h2>VectorShift Pipeline Builder</h2><span class="meta">Full-stack</span></div>
+            <p>Visual node-based workflow builder with DAG validation.</p>
+            <ul class="project-tags" role="list"><li>React</li><li>FastAPI</li></ul>
+          </article>
+        </div>
+      </section>
+    </div>
+    <footer class="social" aria-label="Social profiles and email">
+      <a class="link" href="https://github.com/diyakharb1029" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="sr-only"> (opens in new tab)</span><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="link" href="https://www.linkedin.com/in/diya-kharb-163791244/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="sr-only"> (opens in new tab)</span><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+      <button class="link" id="copy-email" hidden type="button" aria-label="Copy email" title="Copy email"><span class="copy-label" data-label="Copy email"><b>Copy email</b></span>
+        <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+          <path d="M15.5 5.5A2.5 2.5 0 0 0 13 3H5.5A2.5 2.5 0 0 0 3 5.5V13a2.5 2.5 0 0 0 2.5 2.5"/>
+        </svg>
+      </button>
+    </footer>
+  </div>
+</main>
+<div class="copy-toast" id="copy-toast" role="status" aria-atomic="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label">Drag</span></div>
+<script>
+(() => {
+  const clock = document.getElementById('ist');
+  const indiaTime = new Intl.DateTimeFormat('en-US', {
+    timeZone:'Asia/Kolkata', hour:'numeric', minute:'2-digit', hour12:true
+  });
+  let clockTimer;
+  function refreshClock() {
+    clearTimeout(clockTimer);
+    if (document.hidden) return;
+    const now = new Date();
+    clock.dateTime = now.toISOString();
+    const parts = indiaTime.formatToParts(now);
+    const pick = type => (parts.find(part => part.type === type) || {}).value || '';
+    const colon = document.createElement('span');
+    colon.className = 'colon';
+    colon.textContent = ':';
+    clock.replaceChildren(pick('hour'), colon, pick('minute') + ' ' + pick('dayPeriod').toUpperCase() + ' IST');
+    clock.hidden = false;
+    clockTimer = setTimeout(refreshClock, 60000 - now.getTime() % 60000);
+  }
+  refreshClock();
+  document.addEventListener('visibilitychange', refreshClock);
+
+  const anchor = document.querySelector('.pill-anchor');
+  const magnetic = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  function release() {
+    anchor.style.removeProperty('--pull-x');
+    anchor.style.removeProperty('--pull-y');
+  }
+  anchor.addEventListener('pointermove', event => {
+    if (!magnetic.matches || event.pointerType === 'touch' || event.buttons) return;
+    const rect = anchor.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width/2;
+    const y = event.clientY - rect.top - rect.height/2;
+    const scale = 6 / Math.max(rect.width/2, Math.hypot(x,y));
+    anchor.style.setProperty('--pull-x', x*scale + 'px');
+    anchor.style.setProperty('--pull-y', y*scale + 'px');
+  });
+  for (const type of ['pointerleave','pointercancel','focusin']) anchor.addEventListener(type, release);
+  if (magnetic.addEventListener) magnetic.addEventListener('change', release);
+
+  const portrait = document.getElementById('portrait');
+  function useInitials() {
+    portrait.closest('picture').hidden = true;
+    document.getElementById('initials').hidden = false;
+  }
+  function recoverPortrait() {
+    const source = portrait.parentElement.querySelector('source');
+    if (source && portrait.currentSrc !== portrait.src) {
+      source.remove(); // Retry with the JPEG.
+    } else {
+      useInitials();
+    }
+  }
+  portrait.addEventListener('error', recoverPortrait);
+  if (portrait.complete && !portrait.naturalWidth) recoverPortrait();
+
+  const projectList = document.getElementById('projects-list');
+  // Keep a single source of truth: the readable HTML also supplies the data array.
+  const projects = Array.from(projectList.children, article => ({
+    name: article.querySelector('h2').textContent,
+    category: article.querySelector('.project-heading > .meta:last-child').textContent,
+    description: article.querySelector('p').textContent,
+    tags: Array.from(article.querySelectorAll('li'), tag => tag.textContent)
+  }));
+  const renderedProjects = document.createDocumentFragment();
+  for (const [index, project] of projects.entries()) {
+    const card = document.createElement('article');
+    card.className = 'project-card';
+    const heading = document.createElement('h2');
+    card.style.setProperty('--order', index);
+    const row = document.createElement('div');
+    row.className = 'project-heading';
+    const number = document.createElement('span');
+    number.className = 'meta';
+    number.setAttribute('aria-hidden','true');
+    number.textContent = String(index + 1).padStart(2,'0');
+    heading.textContent = project.name;
+    const category = document.createElement('span');
+    category.className = 'meta';
+    category.textContent = project.category;
+    row.append(number,heading,category);
+    const description = document.createElement('p');
+    description.textContent = project.description;
+    const tags = document.createElement('ul');
+    tags.className = 'project-tags';
+    tags.setAttribute('role', 'list');
+    for (const tag of project.tags) {
+      const item = document.createElement('li');
+      item.textContent = tag;
+      tags.append(item);
+    }
+    card.append(row, description, tags);
+    renderedProjects.append(card);
+  }
+
+  const projectsToggle = document.getElementById('projects-toggle');
+  const panel = document.getElementById('projects');
+  projectList.replaceChildren(renderedProjects);
+  panel.setAttribute('aria-hidden','true');
+  panel.setAttribute('inert','');
+  projectsToggle.hidden = false;
+  projectsToggle.addEventListener('click', () => {
+    panel.dataset.interactive = '';
+    const expanding = projectsToggle.getAttribute('aria-expanded') !== 'true';
+    panel.toggleAttribute('inert', !expanding);
+    panel.setAttribute('aria-hidden', String(!expanding));
+    projectsToggle.setAttribute('aria-expanded', String(expanding));
+    projectsToggle.querySelector('span').textContent = expanding ? 'Hide projects' : 'View projects';
+  });
+
+  const email = document.getElementById('contact').href.slice('mailto:'.length);
+  const toast = document.getElementById('copy-toast');
+  let toastTimer;
+  function copyWithSelection() {
+    const previous = document.activeElement;
+    const field = document.createElement('textarea');
+    field.className = 'copy-field';
+    field.value = email;
+    field.readOnly = true;
+    document.body.append(field);
+    try {
+      field.focus({preventScroll:true});
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      previous?.focus({preventScroll:true});
+    }
+  }
+  const copyButton = document.getElementById('copy-email');
+  const copyLabel = copyButton.querySelector('.copy-label b');
+  const defaultLabel = copyLabel.textContent;
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      if (!copyWithSelection()) {
+        window.prompt('Copy this email address manually', email);
+        return;
+      }
+    }
+    clearTimeout(toastTimer);
+    copyLabel.textContent = 'Copied';
+    toast.textContent = 'Copied ' + email;
+    toastTimer = setTimeout(() => {
+      copyLabel.textContent = defaultLabel;
+      toast.textContent = '';
+    }, 2000);
+  });
+
+  // ---- Interaction layer ----
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const lively = () => finePointer.matches && !calm.matches;
+
+  // Magnetic controls (the pill keeps its own anchor logic above).
+  for (const el of document.querySelectorAll('[data-magnetic]')) {
+    el.addEventListener('pointermove', e => {
+      if (!lively() || e.pointerType === 'touch') return;
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
+      el.style.setProperty('--pull-x', x*.18 + 'px');
+      el.style.setProperty('--pull-y', y*.18 + 'px');
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.removeProperty('--pull-x');
+      el.style.removeProperty('--pull-y');
+    });
+  }
+
+  // Role label decodes like a terminal readout on load and on hover.
+  const scramble = document.querySelector('.scramble');
+  const roleText = scramble.textContent;
+  const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*/<>';
+  let scrambleFrame = 0;
+  function decode() {
+    if (calm.matches) return;
+    cancelAnimationFrame(scrambleFrame);
+    const start = performance.now(), duration = 720;
+    const step = now => {
+      const progress = Math.min(1, (now - start) / duration);
+      const settled = Math.floor(progress * roleText.length);
+      let out = '';
+      for (let i = 0; i < roleText.length; i++) {
+        const c = roleText[i];
+        out += (i < settled || c === ' ' || c === '&') ? c : glyphs[(Math.random()*glyphs.length)|0];
+      }
+      scramble.textContent = out;
+      if (progress < 1) scrambleFrame = requestAnimationFrame(step);
+      else scramble.textContent = roleText;
+    };
+    scrambleFrame = requestAnimationFrame(step);
+  }
+  setTimeout(decode, 350);
+  document.querySelector('.role').addEventListener('pointerenter', decode);
+
+  // Name letters lean toward the cursor.
+  const title = document.querySelector('.title');
+  const heading = document.getElementById('name');
+  const label = document.createElement('span');
+  label.className = 'sr-only';
+  label.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
+  const letters = [];
+  for (const part of heading.querySelectorAll('.line > span, .line > em')) {
+    const text = part.textContent;
+    part.textContent = '';
+    for (const c of text) {
+      const ch = document.createElement('span');
+      ch.className = 'ch';
+      ch.textContent = c;
+      part.append(ch);
+      letters.push({el: ch, x: 0, y: 0, lift: 0, goal: 0});
+    }
+    part.closest('.line').setAttribute('aria-hidden', 'true');
+  }
+  heading.prepend(label);
+  let lettersDirty = true, letterFrame = 0, pointerAt = null;
+  function measureLetters() {
+    for (const l of letters) {
+      const r = l.el.getBoundingClientRect();
+      l.x = r.left + r.width/2 + scrollX;
+      l.y = r.top + r.height/2 + scrollY;
+      l.size = r.height;
+    }
+    lettersDirty = false;
+  }
+  function animateLetters(now) {
+    letterFrame = 0;
+    if (lettersDirty) measureLetters();
+    let moving = false;
+    for (const l of letters) {
+      let goal = 0;
+      if (pointerAt) {
+        const dx = (pointerAt.x + scrollX) - l.x, dy = (pointerAt.y + scrollY) - l.y;
+        const reach = l.size * 1.15;
+        const d = Math.hypot(dx, dy);
+        goal = d < reach ? Math.pow(1 - d/reach, 2) : 0;
+      }
+      if (l.waveAt) {
+        const t = (now - l.waveAt) / 520;
+        if (t >= 1) l.waveAt = 0;
+        else if (t > 0) goal = Math.max(goal, .85*Math.sin(Math.PI*t));
+        moving = moving || !!l.waveAt;
+      }
+      l.lift += (goal - l.lift) * .2;
+      if (Math.abs(goal - l.lift) > .002) moving = true;
+      l.el.style.transform = l.lift > .002
+        ? `translateY(${(-.08*l.lift).toFixed(4)}em) rotate(${(-3.5*l.lift).toFixed(2)}deg)` : '';
+    }
+    if (moving) letterFrame = requestAnimationFrame(animateLetters);
+  }
+  function kickLetters() { if (!letterFrame) letterFrame = requestAnimationFrame(animateLetters); }
+  // A ripple that runs through the name, letter by letter.
+  function waveName(fromIndex = 0) {
+    if (calm.matches) return;
+    const start = performance.now();
+    letters.forEach((l, i) => { l.waveAt = start + Math.abs(i - fromIndex) * 55; });
+    kickLetters();
+  }
+
+  // Tell visitors the name and the glass are alive.
+  const nameHint = document.createElement('span');
+  nameHint.className = 'name-hint';
+  nameHint.setAttribute('aria-hidden', 'true');
+  const pip = document.createElement('span');
+  pip.className = 'pip';
+  nameHint.append(pip, finePointer.matches ? 'Hover the name' : 'Tap the name');
+  heading.querySelector('.line > span').append(nameHint);
+  let namePlayed = false, glassPlayed = false;
+  try {
+    namePlayed = localStorage.getItem('diya-name-played') === '1';
+    glassPlayed = localStorage.getItem('diya-glass-dragged') === '1';
+  } catch {}
+  if (namePlayed || calm.matches) nameHint.hidden = true;
+  let hoverTime = 0;
+  function playedName() {
+    if (namePlayed) return;
+    namePlayed = true;
+    nameHint.classList.add('gone');
+    setTimeout(() => { nameHint.hidden = true; }, 500);
+    try { localStorage.setItem('diya-name-played', '1'); } catch {}
+  }
+
+  title.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || !lively()) return;
+    const onName = e.target instanceof Element && e.target.closest('#name');
+    pointerAt = {x: e.clientX, y: e.clientY};
+    kickLetters();
+    if (onName) {
+      if (!hoverTime) hoverTime = e.timeStamp;
+      else if (e.timeStamp - hoverTime > 450) playedName();
+    }
+  });
+  title.addEventListener('pointerleave', () => { pointerAt = null; hoverTime = 0; kickLetters(); });
+  // Touch: tapping the name sends a ripple out from the tapped letter.
+  heading.addEventListener('click', e => {
+    const hit = e.target instanceof Element ? e.target.closest('.ch') : null;
+    if (!hit || window.getSelection()?.toString()) return;
+    waveName(letters.findIndex(l => l.el === hit));
+    playedName();
+  });
+  document.querySelector('.glass').addEventListener('pointerdown', () => { glassPlayed = true; });
+  addEventListener('resize', () => { lettersDirty = true; }, {passive: true});
+  if (window.ResizeObserver) new ResizeObserver(() => { lettersDirty = true; }).observe(title);
+  document.fonts?.ready.then(() => { lettersDirty = true; });
+
+  // Idle demo: if nobody has played yet, show (don't tell) that both move.
+  let demos = 0;
+  function demo() {
+    if (calm.matches || document.hidden || demos >= 3) return;
+    if (!namePlayed) waveName(0);
+    if (!glassPlayed) setTimeout(() => dispatchEvent(new CustomEvent('glass:nudge')), namePlayed ? 0 : 520);
+    demos++;
+    if (!namePlayed || !glassPlayed) setTimeout(demo, 8000);
+  }
+  setTimeout(demo, 2200);
+
+  // Portrait drifts gently with the cursor.
+  const portraitFrame = document.querySelector('.portrait');
+  portraitFrame.addEventListener('pointermove', e => {
+    if (!lively() || innerWidth <= 800) return;
+    const r = portraitFrame.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    portraitFrame.style.setProperty('--px', (-x*14).toFixed(1) + 'px');
+    portraitFrame.style.setProperty('--py', (-y*10).toFixed(1) + 'px');
+  });
+  portraitFrame.addEventListener('pointerleave', () => {
+    portraitFrame.style.removeProperty('--px');
+    portraitFrame.style.removeProperty('--py');
+  });
+
+  // Soft cursor ring that grows over controls and becomes a "Drag" handle over the glass.
+  const ring = document.querySelector('.cursor');
+  let ringFrame = 0, ringX = -100, ringY = -100, ringGoalX = -100, ringGoalY = -100;
+  function moveRing() {
+    ringX += (ringGoalX - ringX) * .22;
+    ringY += (ringGoalY - ringY) * .22;
+    ring.style.setProperty('--cx', ringX.toFixed(1) + 'px');
+    ring.style.setProperty('--cy', ringY.toFixed(1) + 'px');
+    ringFrame = Math.hypot(ringGoalX - ringX, ringGoalY - ringY) > .3 ? requestAnimationFrame(moveRing) : 0;
+  }
+  const ringLabel = ring.querySelector('.cursor-label');
+  addEventListener('pointermove', e => {
+    const target = e.target instanceof Element ? e.target : null;
+    const overGlass = !!target?.closest('.glass.ready');
+    const overName = !overGlass && !!target?.closest('#name');
+    if (!lively() || e.pointerType !== 'mouse' || !(overGlass || overName)) {
+      ring.classList.remove('on', 'grab', 'name');
+      return;
+    }
+    ringGoalX = e.clientX; ringGoalY = e.clientY;
+    if (!ring.classList.contains('on')) { ringX = ringGoalX; ringY = ringGoalY; }
+    ring.classList.add('on');
+    ring.classList.toggle('grab', overGlass);
+    ring.classList.toggle('name', overName);
+    ringLabel.textContent = overGlass ? 'Drag' : 'Play';
+    if (!ringFrame) ringFrame = requestAnimationFrame(moveRing);
+  }, {passive: true});
+  document.documentElement.addEventListener('pointerleave', () => ring.classList.remove('on'));
+  addEventListener('pointerdown', () => ring.classList.add('down'));
+  addEventListener('pointerup', () => ring.classList.remove('down'));
+
+})();
+</script>
+<script type="module" crossorigin="anonymous">
+async function initGlass() {
+  const canvas = document.getElementById('blob');
+  const host = canvas.parentElement;
+  if (!window.WebGL2RenderingContext || !HTMLScriptElement.supports?.('importmap')) return;
+  const [THREE, {RoomEnvironment}] = await Promise.all([
+    import('three'), import('three/addons/environments/RoomEnvironment.js')
+  ]);
+  const gl = canvas.getContext('webgl2', {alpha:true, antialias:true, powerPreference:'low-power'});
+  if (!gl) return;
+  const renderer = new THREE.WebGLRenderer({canvas, context:gl, alpha:true, antialias:true});
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35,1,.1,20);
+  camera.position.z = 4.5;
+  const studio = new RoomEnvironment();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const environment = pmrem.fromScene(studio, .035);
+  scene.environment = environment.texture;
+  studio.dispose();
+  pmrem.dispose();
+
+  const material = new THREE.MeshPhysicalMaterial({
+    transmission:1, thickness:1.65, ior:1.52, roughness:.045,
+    iridescence:.55, iridescenceIOR:1.32, iridescenceThicknessRange:[140,390],
+    clearcoat:1, clearcoatRoughness:.065, metalness:0
+  });
+  // A soft amber light behind the glass gives the transmission pass something
+  // to refract. The outer stops match the page so the canvas stays seamless.
+  const backdrop = document.createElement('canvas');
+  backdrop.width = backdrop.height = 256;
+  const ctx = backdrop.getContext('2d');
+  ctx.fillStyle = '#0c0b0a';
+  ctx.fillRect(0,0,256,256);
+  const amber = ctx.createRadialGradient(128,124,0,128,128,126);
+  amber.addColorStop(0,'#353435');
+  amber.addColorStop(.33,'#585554');
+  amber.addColorStop(.59,'#9d7650');
+  amber.addColorStop(.78,'#352618');
+  amber.addColorStop(1,'#0c0b0a');
+  ctx.fillStyle = amber;
+  ctx.fillRect(0,0,256,256);
+  // A narrow, diffused strip of light bends across the clear center.
+  const strip = ctx.createLinearGradient(68,85,184,157);
+  strip.addColorStop(0,'#fff6e200');
+  strip.addColorStop(.35,'#fff6e200');
+  strip.addColorStop(.47,'#fff6e265');
+  strip.addColorStop(.53,'#fff6e219');
+  strip.addColorStop(.7,'#fff6e200');
+  ctx.fillStyle = strip;
+  ctx.fillRect(0,0,256,256);
+  const vignette = ctx.createRadialGradient(128,128,50,128,128,120);
+  vignette.addColorStop(0,'#0c0b0a00');
+  vignette.addColorStop(1,'#0c0b0a');
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0,0,256,256);
+  const backlight = new THREE.CanvasTexture(backdrop);
+  backlight.colorSpace = THREE.SRGBColorSpace;
+  const rim = {value:0};
+  // Ken Perlin's reference permutation (https://cs.nyu.edu/~perlin/noise/).
+  // The GPU reads these bytes as data, never as executable shader source.
+  const permutation = new THREE.DataTexture(new Uint8Array([
+    151,160,137,91,90,15,131,13,201,95,96,53,194,233,7,225,
+    140,36,103,30,69,142,8,99,37,240,21,10,23,190,6,148,
+    247,120,234,75,0,26,197,62,94,252,219,203,117,35,11,32,
+    57,177,33,88,237,149,56,87,174,20,125,136,171,168,68,175,
+    74,165,71,134,139,48,27,166,77,146,158,231,83,111,229,122,
+    60,211,133,230,220,105,92,41,55,46,245,40,244,102,143,54,
+    65,25,63,161,1,216,80,73,209,76,132,187,208,89,18,169,
+    200,196,135,130,116,188,159,86,164,100,109,198,173,186,3,64,
+    52,217,226,250,124,123,5,202,38,147,118,126,255,82,85,212,
+    207,206,59,227,47,16,58,17,182,189,28,42,223,183,170,213,
+    119,248,152,2,44,154,163,70,221,153,101,155,167,43,172,9,
+    129,22,39,253,19,98,108,110,79,113,224,232,178,185,112,104,
+    218,246,97,228,251,34,242,193,238,210,144,12,191,179,162,241,
+    81,51,145,235,249,14,239,107,49,192,214,31,181,199,106,157,
+    184,84,204,176,115,121,50,45,127,4,150,254,138,236,205,93,
+    222,114,67,29,24,72,243,141,128,195,78,66,215,61,156,180
+  ]), 256, 1, THREE.RedFormat);
+  permutation.needsUpdate = true;
+  const morphTime = {value:0};
+  const interaction = {
+    uPointer: {value:new THREE.Vector3(0,0,1)},
+    uBulge: {value:0}, uScroll: {value:0},
+    uImpact: {value:Array.from({length:4}, () => new THREE.Vector4(0,0,1,-10))},
+    uStrength: {value:new Float32Array(4)}
+  };
+  const vertexNoise = `
+    uniform float uMorphTime, uBulge, uScroll;
+    uniform vec3 uPointer;
+    uniform vec4 uImpact[4]; // Local surface direction and start time
+    uniform float uStrength[4];
+    uniform sampler2D uPermutation;
+
+    int permuteIndex(int i) {
+      return int(texelFetch(uPermutation, ivec2(i & 255, 0), 0).r * 255.0 + 0.5);
+    }
+
+    // xyz = analytic derivative, w = noise value. Differentiate each blend
+    // alongside its value so computing the normal needs just one noise sample.
+    vec4 cornerNoise(int index, vec3 offset) {
+      int h = permuteIndex(index) & 15;
+      vec3 axisX = vec3(1,0,0), axisY = vec3(0,1,0), axisZ = vec3(0,0,1);
+      vec3 a = h < 8 ? axisX : axisY;
+      vec3 b = h < 4 ? axisY : ((h == 12 || h == 14) ? axisX : axisZ);
+      vec3 g = ((h & 1) == 0 ? a : -a) + ((h & 2) == 0 ? b : -b);
+      return vec4(g, dot(g, offset));
+    }
+    vec4 noiseBlend(vec4 a, vec4 b, float weight, vec3 slope) {
+      return mix(a,b,weight) + vec4((b.w-a.w)*slope,0.0);
+    }
+    vec4 noiseField(vec3 p) {
+      ivec3 cell = ivec3(floor(p));
+      vec3 f = fract(p);
+      vec3 w = f*f*f*(f*(f*6.0-15.0)+10.0);
+      vec3 dw = 30.0*f*f*(f-1.0)*(f-1.0);
+      int a = permuteIndex(cell.x) + cell.y;
+      int b = permuteIndex(cell.x+1) + cell.y;
+      int aa = permuteIndex(a)+cell.z, ab = permuteIndex(a+1)+cell.z;
+      int ba = permuteIndex(b)+cell.z, bb = permuteIndex(b+1)+cell.z;
+      vec3 dx = vec3(dw.x,0,0), dy = vec3(0,dw.y,0);
+      vec4 nearRow = noiseBlend(
+        noiseBlend(cornerNoise(aa,f), cornerNoise(ba,f-vec3(1,0,0)), w.x,dx),
+        noiseBlend(cornerNoise(ab,f-vec3(0,1,0)), cornerNoise(bb,f-vec3(1,1,0)), w.x,dx), w.y,dy);
+      vec4 farRow = noiseBlend(
+        noiseBlend(cornerNoise(aa+1,f-vec3(0,0,1)), cornerNoise(ba+1,f-vec3(1,0,1)), w.x,dx),
+        noiseBlend(cornerNoise(ab+1,f-vec3(0,1,1)), cornerNoise(bb+1,f-vec3(1,1,1)), w.x,dx), w.y,dy);
+      return noiseBlend(nearRow,farRow,w.z,vec3(0,0,dw.z));
+    }
+  `;
+  material.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, interaction);
+    shader.uniforms.uMorphTime = morphTime;
+    shader.uniforms.uPermutation = {value:permutation};
+    shader.vertexShader = vertexNoise + shader.vertexShader
+      .replace('#include <beginnormal_vertex>', `
+        vec3 n = normalize(position);
+        vec4 field = noiseField(1.12*n + vec3(.085*uMorphTime,.43,-.065*uMorphTime));
+        float phase = dot(n,vec3(3,2,0)) + .27*uMorphTime;
+        float gain = 1.0 + uScroll;
+        float radius = .95 + gain*(.41*field.w + .07*sin(phase));
+        vec3 gradient = gain*((.41*1.12)*field.xyz + .07*cos(phase)*vec3(3,2,0));
+
+        // Differentiate both displacements so reflections follow the deformation.
+        vec3 offset = n - uPointer;
+        float swell = uBulge * exp(-4.2*dot(offset,offset));
+        radius += swell;
+        gradient -= 8.4*swell*offset;
+        for (int i=0; i<4; ++i) {
+          float age = uMorphTime - uImpact[i].w;
+          if (age < 0.0 || age > 1.65 || uStrength[i] <= 0.0) continue;
+          vec3 delta = n - uImpact[i].xyz;
+          float dist = sqrt(dot(delta,delta) + .0025);
+          float delay = age - dist*.22;
+          if (delay <= 0.0) continue;
+          float wave = 22.0*delay;
+          float envelope = uStrength[i]*exp(-4.6*delay - .9*dist);
+          float onset = 1.0-exp(-40.0*delay);
+          float ripple = envelope*onset*sin(wave);
+          radius += ripple;
+          float slope = (.22*4.6 - .9)*ripple - .22*envelope*
+            (40.0*(1.0-onset)*sin(wave) + 22.0*onset*cos(wave));
+          gradient += slope*delta/dist;
+        }
+        vec3 tangentSlope = gradient - n*dot(n,gradient);
+        vec3 stretch = vec3(1,1.04,1);
+        vec3 objectNormal = normalize((radius*n-tangentSlope)/stretch);
+      `)
+      .replace('#include <begin_vertex>', 'vec3 transformed = n*radius*stretch;');
+    shader.uniforms.rimStrength = rim;
+    shader.fragmentShader = 'uniform float rimStrength;\n' + shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `float edge = 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+       outgoingLight += vec3(1.0, 0.49, 0.15) * rimStrength * pow(edge, 2.6);
+       #include <opaque_fragment>`
+    );
+  };
+  // Static topology. Duplicate seam vertices receive identical displacement and normals.
+  function makeGeometry(compact) {
+    return new THREE.SphereGeometry(1, compact ? 48 : 96, compact ? 32 : 64);
+  }
+  let small = innerWidth < 700;
+  const blob = new THREE.Mesh(makeGeometry(small),material);
+  scene.add(blob);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let visible = !window.IntersectionObserver, lost = false, frame = null;
+  let time = 0, previous = null, targetX = 0, targetY = 0;
+  let sizeDirty = true, renderedWidth = 0;
+  function resize() {
+    const width = canvas.clientWidth;
+    if (!width) return;
+    renderedWidth = width;
+    const compact = innerWidth < 700;
+    if (small !== compact) {
+      small = compact;
+      blob.geometry.dispose();
+      blob.geometry = makeGeometry(small);
+    }
+    renderer.setDrawingBufferSize(width,width,Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
+    sizeDirty = false;
+  }
+  const hint = host.querySelector('.glass-hint');
+  let triedDrag = false;
+  try { triedDrag = localStorage.getItem('diya-glass-dragged') === '1'; } catch {}
+  function activate() {
+    host.classList.add('ready');
+    host.removeAttribute('aria-hidden');
+    host.tabIndex = 0;
+    host.setAttribute('role','img');
+    host.setAttribute('aria-label','Interactive 3D glass object. Use arrow keys to rotate, Enter to wobble.');
+    hint.hidden = triedDrag;
+  }
+  function dismissHint() {
+    if (triedDrag) return;
+    triedDrag = true;
+    hint.hidden = true;
+    try { localStorage.setItem('diya-glass-dragged','1'); } catch {}
+  }
+
+  // Compose rotations in camera space. The mesh orientation never resets on release.
+  blob.quaternion.setFromEuler(new THREE.Euler(.38,.54,-.32));
+  const turn = new THREE.Quaternion();
+  const goal = new THREE.Quaternion();
+  const axis = new THREE.Vector3();
+  const velocity = new THREE.Vector3();
+  const idleAxis = new THREE.Vector3(.08,1,.34).normalize();
+  let drag = null, keyTurning = false, idleWeight = 1;
+  let hover = null, bulgeTarget = 0, impactIndex = 0;
+  const direction = new THREE.Vector3();
+  const inverse = new THREE.Quaternion();
+  const localPoint = new THREE.Vector3();
+
+  // Intersect the view ray with the nominal sphere and clamp the outer edge
+  // to its silhouette. No mesh readback or per-frame raycast is needed.
+  function surfacePoint(x,y,out) {
+    const k = Math.tan(camera.fov * Math.PI / 360);
+    direction.set(x*k,y*k,-1).normalize();
+    out.copy(camera.position).sub(blob.position);
+    const along = -out.dot(direction);
+    const near = Math.sqrt(Math.max(0,1-out.lengthSq()+along*along));
+    out.addScaledVector(direction,along-near).normalize();
+    return out.applyQuaternion(inverse.copy(blob.quaternion).invert());
+  }
+  function coordinates(e) {
+    const b = canvas.getBoundingClientRect();
+    return {x:2*(e.clientX-b.left)/b.width-1, y:1-2*(e.clientY-b.top)/b.height};
+  }
+  function impact(x,y) {
+    if (reduce.matches || lost) return;
+    const points = interaction.uImpact.value;
+    const strengths = interaction.uStrength.value;
+    const p = surfacePoint(x,y,localPoint);
+    points[impactIndex].set(p.x,p.y,p.z,time);
+    strengths[impactIndex] = .105;
+    // Limit both history and the combined displacement of rapid taps.
+    let total = 0;
+    for (let i=0;i<points.length;i++) {
+      if (time-points[i].w > 1.65) strengths[i] = 0;
+      total += strengths[i];
+    }
+    if (total > .25) for (let i=0;i<points.length;i++) strengths[i] *= .25/total;
+    impactIndex = (impactIndex+1)%points.length;
+    schedule();
+  }
+  function stopHover() { hover = null; bulgeTarget = 0; }
+  function startDrag(e) {
+    if (lost || drag || !e.isPrimary || e.button !== 0) return;
+    const p = coordinates(e);
+    if (Math.hypot(p.x,p.y) > .91) return;
+    canvas.setPointerCapture(e.pointerId);
+    drag = {id:e.pointerId, touch:e.pointerType === 'touch', moved:false,
+      x:e.clientX, y:e.clientY, last:e.timeStamp, width:canvas.clientWidth};
+    velocity.set(0,0,0);
+    idleWeight = 0;
+    keyTurning = false;
+    stopHover();
+    host.classList.add('dragging');
+  }
+  function move(e) {
+    if (!drag) {
+      if (!reduce.matches && fine.matches && e.pointerType !== 'touch') {
+        hover = coordinates(e);
+        bulgeTarget = .105*(1-THREE.MathUtils.smoothstep(Math.hypot(hover.x,hover.y),.67,1));
+      }
+      return;
+    }
+    if (drag.id !== e.pointerId) return;
+    const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+    const length = Math.hypot(dx,dy);
+    if (!drag.moved) {
+      if (length < (drag.touch ? 7 : 4)) return;
+      if (drag.touch && Math.abs(dy)>Math.abs(dx)) {
+        endDrag(e,true);
+        return;
+      }
+      drag.moved = true;
+      dismissHint();
+    }
+    if (!length) return;
+    const angle = length * Math.PI * 1.6 / drag.width;
+    axis.set(dy,dx,0).normalize();
+    blob.quaternion.premultiply(turn.setFromAxisAngle(axis,angle)).normalize();
+    const seconds = Math.max(.008,(e.timeStamp-drag.last)/1000);
+    velocity.lerp(axis.multiplyScalar(Math.min(7,angle/seconds)),.6);
+    drag.x=e.clientX; drag.y=e.clientY; drag.last=e.timeStamp;
+    schedule();
+  }
+  function endDrag(e,cancelled) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const gesture = drag;
+    drag = null;
+    host.classList.remove('dragging');
+    if (canvas.hasPointerCapture(gesture.id)) canvas.releasePointerCapture(gesture.id);
+    if (cancelled || reduce.matches || !gesture.moved) velocity.set(0,0,0);
+    else velocity.multiplyScalar(Math.exp(-Math.max(0,e.timeStamp-gesture.last-35)/65));
+    if (!cancelled && !gesture.moved) {
+      const p = coordinates(e);
+      impact(p.x,p.y);
+    }
+  }
+  canvas.addEventListener('pointerdown',startDrag);
+  canvas.addEventListener('pointermove',move);
+  canvas.addEventListener('pointerleave',stopHover);
+  canvas.addEventListener('pointerup',e=>endDrag(e,false));
+  for (const event of ['pointercancel','lostpointercapture']) {
+    canvas.addEventListener(event,e=>endDrag(e,true));
+  }
+  const keys = {ArrowLeft:[0,-1], ArrowRight:[0,1], ArrowUp:[-1,0], ArrowDown:[1,0]};
+  host.addEventListener('keydown',e=>{
+    if (lost || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (!e.repeat) impact(0,0);
+      return;
+    }
+    const step = keys[e.key];
+    if (!step) return;
+    e.preventDefault();
+    endDrag(null,true);
+    velocity.set(0,0,0);
+    idleWeight = 0;
+    if (!keyTurning) goal.copy(blob.quaternion);
+    goal.premultiply(turn.setFromAxisAngle(axis.set(step[0],step[1],0), Math.PI/12)).normalize();
+    keyTurning = !reduce.matches;
+    if (!keyTurning) blob.quaternion.copy(goal);
+    schedule();
+  });
+
+  let lastScroll = scrollY, scrollTime = performance.now();
+  addEventListener('glass:nudge', () => impact(.3,.15));
+  function scrollPulse() {
+    const now = performance.now();
+    const speed = Math.abs(scrollY-lastScroll)/Math.max(16,Math.min(95,now-scrollTime));
+    lastScroll = scrollY; scrollTime = now;
+    stopHover();
+    if (!visible || reduce.matches || document.hidden) return;
+    interaction.uScroll.value = Math.max(interaction.uScroll.value,
+      .34*THREE.MathUtils.smoothstep(speed,.35,2.6));
+  }
+
+  // Reuse the original dark backlight. Only upload a blended map while switching themes.
+  const blendCanvas = backdrop.cloneNode();
+  const blendContext = blendCanvas.getContext('2d');
+  const blendTexture = new THREE.CanvasTexture(blendCanvas);
+  blendTexture.colorSpace = THREE.SRGBColorSpace;
+  const darkTint = new THREE.Color('#fff7ec'), lightTint = new THREE.Color('#ede2d5');
+  const darkAbsorption = new THREE.Color(0xffe7c7), lightAbsorption = new THREE.Color(0xc0a68a);
+  const paper = new THREE.Color('#f3efe7');
+  let themeMix = -1, themeStart = 0, themeGoal = 0, themeAt = 0;
+  function shade(mix) {
+    if (mix === themeMix) return;
+    themeMix = mix;
+    const lerp = THREE.MathUtils.lerp;
+    material.color.lerpColors(darkTint,lightTint,mix);
+    material.attenuationColor.lerpColors(darkAbsorption,lightAbsorption,mix);
+    material.roughness = lerp(.09,.045,mix);
+    material.clearcoat = lerp(.32,1,mix);
+    material.clearcoatRoughness = lerp(.18,.065,mix);
+    material.iridescence = lerp(.17,.55,mix);
+    material.thickness = lerp(.86,1.65,mix);
+    material.envMapIntensity = lerp(1.05,.75,mix);
+    material.ior = lerp(1.52,1.65,mix);
+    material.metalness = .12*mix;
+    material.attenuationDistance = lerp(12,4,mix);
+    rim.value = 1.65*(1-mix);
+    renderer.toneMappingExposure = lerp(1.18,.95,mix);
+    if (mix === 0 || mix === 1) {
+      scene.background = mix ? paper : backlight;
+    } else {
+      blendContext.globalAlpha = 1;
+      blendContext.drawImage(backdrop,0,0);
+      blendContext.globalAlpha = mix;
+      blendContext.fillStyle = '#f3efe7';
+      blendContext.fillRect(0,0,256,256);
+      blendTexture.needsUpdate = true;
+      scene.background = blendTexture;
+    }
+  }
+  function palette() {
+    themeGoal = document.documentElement.dataset.theme === 'light' ? 1 : 0;
+    if (themeMix >= 0 && themeGoal !== themeMix) impact(.35,.25);
+    themeStart = themeMix;
+    themeAt = performance.now();
+    if (themeMix < 0 || reduce.matches || !visible || document.hidden) shade(themeGoal);
+    schedule();
+  }
+  function advance(dt) {
+    time += dt;
+    morphTime.value = time;
+    const ease = 1-Math.exp(-3.5*dt);
+    blob.position.x += (targetX-blob.position.x)*ease;
+    blob.position.y += (targetY-blob.position.y)*ease;
+    if (keyTurning) {
+      blob.quaternion.slerp(goal,1-Math.exp(-19*dt));
+      if (blob.quaternion.angleTo(goal)<.001) {
+        blob.quaternion.copy(goal);
+        keyTurning = false;
+      }
+    } else if (!drag) {
+      const speed = velocity.length();
+      if (speed > .005) {
+        const decay = Math.exp(-3.2*dt);
+        axis.copy(velocity).normalize();
+        blob.quaternion.premultiply(turn.setFromAxisAngle(axis,speed*(1-decay)/3.2));
+        velocity.multiplyScalar(decay);
+      }
+      idleWeight += (1-idleWeight)*ease;
+      blob.quaternion.premultiply(turn.setFromAxisAngle(idleAxis,.109*dt*idleWeight)).normalize();
+    }
+    if (hover) {
+      surfacePoint(hover.x,hover.y,localPoint);
+      const point = interaction.uPointer.value;
+      if (interaction.uBulge.value<.002) point.copy(localPoint);
+      else point.lerp(localPoint,1-Math.exp(-18*dt)).normalize();
+    }
+    interaction.uBulge.value += (bulgeTarget-interaction.uBulge.value)*(1-Math.exp(-10*dt));
+    interaction.uScroll.value *= Math.exp(-3.8*dt);
+  }
+  function schedule() {
+    if (frame === null && visible && !lost && !document.hidden) frame = requestAnimationFrame(draw);
+  }
+  function pause() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = previous = null;
+    endDrag(null,true);
+    stopHover();
+    velocity.set(0,0,0);
+  }
+  function draw(now) {
+    frame = null;
+    if (lost || !visible || document.hidden) return;
+    const still = reduce.matches;
+    const ms = previous === null ? 0 : now-previous;
+    if (!still && previous !== null && ms < 1000/(small ? 24 : 30)-1) return schedule();
+    previous = now;
+    if (sizeDirty) resize();
+    if (!still) advance(Math.min(ms,80)/1000);
+    if (themeMix !== themeGoal) {
+      const t = still ? 1 : THREE.MathUtils.smoothstep(now-themeAt,0,500);
+      shade(THREE.MathUtils.lerp(themeStart,themeGoal,t));
+    }
+    renderer.render(scene,camera);
+    if (!host.classList.contains('ready')) activate();
+    if (!still) schedule();
+  }
+  function center() { targetX = targetY = 0; }
+  function follow(e) {
+    if (e.pointerType === 'touch') return center();
+    targetX = .09*(2*e.clientX/innerWidth-1);
+    targetY = .075*(1-2*e.clientY/innerHeight);
+  }
+  function preferences() {
+    pause();
+    center();
+    if (reduce.matches) {
+      if (keyTurning) blob.quaternion.copy(goal);
+      keyTurning = false;
+      interaction.uStrength.value.fill(0);
+      interaction.uBulge.value = interaction.uScroll.value = 0;
+      blob.position.set(0,0,0);
+      shade(themeGoal);
+    }
+    const method = fine.matches && !reduce.matches ? 'addEventListener' : 'removeEventListener';
+    window[method]('pointermove',follow,{passive:true});
+    document[method]('pointerleave',center);
+    schedule();
+  }
+  function invalidateSize() { sizeDirty = true; schedule(); }
+  function fail() {
+    lost = true;
+    pause();
+    host.classList.remove('ready');
+    for (const attr of ['role','aria-label','tabindex']) host.removeAttribute(attr);
+    host.setAttribute('aria-hidden','true');
+    hint.hidden = true;
+  }
+  for (const media of [reduce,fine]) media.addEventListener('change',preferences);
+  new MutationObserver(palette).observe(document.documentElement,{attributeFilter:['data-theme']});
+  document.addEventListener('visibilitychange',()=>document.hidden ? pause() : schedule());
+  window.addEventListener('blur',()=>{ endDrag(null,true); stopHover(); center(); });
+  window.addEventListener('scroll',scrollPulse,{passive:true});
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(([entry])=>{
+      visible = entry.isIntersecting;
+      if (visible) schedule(); else pause();
+    }).observe(canvas);
+  }
+  if (window.ResizeObserver) new ResizeObserver(() => {
+    if (canvas.clientWidth !== renderedWidth) invalidateSize();
+  }).observe(host);
+  window.addEventListener('resize',invalidateSize,{passive:true});
+  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault(); fail()});
+  canvas.addEventListener('webglcontextrestored',()=>{lost=false; invalidateSize()});
+  palette();
+  preferences();
+}
+window.addEventListener('load',()=>{
+  if (navigator.onLine !== false) initGlass().catch(()=>{ /* Keep the CSS glass fallback. */ });
+},{once:true});
+</script>
+</body>
+</html>
