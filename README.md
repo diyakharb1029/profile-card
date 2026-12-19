@@ -1,6 +1,6 @@
 # Diya Kharb — Profile Card
 
-A responsive, single-file personal profile page for Diya Kharb, Software & AI Engineer. Built for the AveFold Software Engineer practical assignment.
+A responsive, single-file personal profile page for Diya Kharb, Software & AI Engineer. 
 
 **Live:** _add your GitHub Pages link here_
 
@@ -81,7 +81,3 @@ python3 -m http.server 8000
 - [ ] Offline or without WebGL, the CSS orb appears and nothing breaks
 - [ ] Layouts at 360px, 768px and 1440px, with no horizontal scrolling
 - [ ] Lighthouse scores: Performance __, Accessibility __, Best Practices __, SEO __
-
-## Tools
-
-Built iteratively with OpenAI Codex. Final content fixes, the micro-interaction layer and this README were prepared with Claude. Tested in Chrome DevTools and Lighthouse.
