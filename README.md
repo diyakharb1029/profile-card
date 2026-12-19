@@ -2,7 +2,7 @@
 
 A responsive, single-file personal profile page for Diya Kharb, Software & AI Engineer. 
 
-**Live:** _add your GitHub Pages link here_
+**Live:** https://profile-card-gamma-eight.vercel.app
 
 ## Features
 
