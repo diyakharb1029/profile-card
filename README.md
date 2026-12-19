@@ -1,6 +1,6 @@
 # Diya Kharb — Profile Card
 
-A responsive, single-file personal profile page for Diya Kharb, Software & AI Engineer. 
+A responsive, single-file personal profile page. 
 
 **Live:** https://profile-card-gamma-eight.vercel.app
 
